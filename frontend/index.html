@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieLens Web Application</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <h1>MovieLens Web Application</h1>
+        <p>Search movies, rate them, add new movies, and get personalized recommendations.</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Search Movies</h2>
+            <p class="hint">Search for movies by title. Example: matrix, toy story, star wars.</p>
+
+            <div class="form-row">
+                <input id="searchInput" type="text" placeholder="Enter movie title keyword">
+                <button id="searchButton">Search</button>
+            </div>
+
+            <p id="searchMessage" class="message"></p>
+
+            <div class="table-container">
+                <table id="moviesTable">
+                    <thead>
+                        <tr>
+                            <th>Movie ID</th>
+                            <th>Title</th>
+                            <th>Genres</th>
+                            <th>Average Rating</th>
+                            <th>Your Rating</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="moviesTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Add New Movie</h2>
+            <p class="hint">Add a movie using a title and genres separated by |, for example: Action|Drama.</p>
+
+            <div class="form-row">
+                <input id="newMovieTitle" type="text" placeholder="Movie title">
+                <input id="newMovieGenres" type="text" placeholder="Genres, e.g. Action|Drama">
+                <button id="addMovieButton">Add Movie</button>
+            </div>
+
+            <p id="addMovieMessage" class="message"></p>
+        </section>
+
+        <section class="card">
+            <h2>My Ratings</h2>
+            <p class="hint">These ratings are stored only in browser memory during this session.</p>
+
+            <div class="table-container">
+                <table id="userRatingsTable">
+                    <thead>
+                        <tr>
+                            <th>Movie ID</th>
+                            <th>Title</th>
+                            <th>Rating</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userRatingsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Recommendations</h2>
+            <p class="hint">Rate at least two movies, then request recommendations.</p>
+
+            <button id="recommendationsButton">Get Recommendations</button>
+            <p id="recommendationsMessage" class="message"></p>
+
+            <div class="table-container">
+                <table id="recommendationsTable">
+                    <thead>
+                        <tr>
+                            <th>Movie ID</th>
+                            <th>Title</th>
+                            <th>Genres</th>
+                            <th>Predicted Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recommendationsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
