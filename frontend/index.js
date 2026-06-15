@@ -44,7 +44,15 @@ function createEmptyRow(tableBody, columnCount, message) {
 }
 
 async function fetchJson(url, options = {}) {
-    const response = await fetch(url, options);
+    let response;
+
+    try {
+        response = await fetch(url, options);
+    } catch (error) {
+        throw new Error(
+            "Could not connect to the backend server. Please make sure the backend is running."
+        );
+    }
 
     let data = null;
 

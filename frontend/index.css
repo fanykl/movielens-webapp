@@ -19,7 +19,7 @@ header h1 {
     margin: 0 0 8px 0;
     font-size: 30px;
     letter-spacing: 0.3px;
-    font-weight: 700;
+    font-weight: 700; /* bold */
 }
 
 header p {
